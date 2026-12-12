@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer Review Management System</title>
+<meta name="claude:search" content="A customer review management system. Customers submit star ratings and feedback through a form; staff moderate, publish, flag, archive and reply to reviews, and see rating insights by product. Looks like a clean help-desk or reputation dashboard with a deep teal header.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Customer Review Management System</h1><span id="pend" class="badge" style="color:var(--brand)"></span></div>
+  <nav aria-label="Sections"><a href="#collect" data-v="collect">Collect</a><a href="#manage" data-v="manage">Manage</a><a href="#insights" data-v="insights">Insights</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="collect" class="view">
+  <div class="grid">
+    <div class="card">
+      <h2>Share your feedback</h2>
+      <p class="lead">Tell us how we did. Every review is read by our team before it is published.</p>
+      <label for="name">Your name</label><input id="name" autocomplete="name">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+      <label for="prod">What are you reviewing?</label>
+      <select id="prod"><option>Mobile app</option><option>Customer support</option><option>Delivery</option><option>Product quality</option></select>
+      <label id="rl">Rating</label><div class="stars" id="stars" role="radiogroup" aria-labelledby="rl"></div>
+      <label for="title">Headline</label><input id="title" maxlength="80">
+      <label for="body">Your review</label><textarea id="body"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="submit">Submit review</button>
+    </div>
+    <div class="card side">
+      <h3>How reviews are handled</h3>
+      <ul><li>New reviews arrive in the Manage queue as “New”.</li><li>A moderator publishes, flags or archives each one.</li><li>The team can reply publicly to any review.</li><li>Insights tracks ratings and response rate by product.</li></ul>
+      <h3>Tips for a helpful review</h3>
+      <ul><li>Say what you bought or used.</li><li>Describe what worked and what didn’t.</li><li>Keep it about the experience, not people.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="manage" class="view">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, headline or text" aria-label="Search reviews">
+    <select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option value="new">New</option><option value="published">Published</option><option value="flagged">Flagged</option><option value="archived">Archived</option></select>
+    <select id="fr" aria-label="Filter by rating"><option value="">All ratings</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+    <button class="btn ghost" id="csv">Copy as CSV</button>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="insights" class="view">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card"><h3>Rating distribution</h3><div id="dist"></div></div>
+    <div class="card"><h3>Average rating by area</h3><div id="byprod"></div></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
